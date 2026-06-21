@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────
+   Font-face declarations
+   Clash Display & Satoshi loaded from /fonts/
+   with sans-serif fallback
+   ────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* ──────────────────────────────────────────────
+   Design tokens — dark-first
+   :root = dark (default)
+   .light = light theme override
+   ────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* ── Dark theme (default) ── */
+    --background: #0b1020;
+    --surface: #141a2e;
+    --surface-raised: #1c2238;
+    --foreground: #f8fafc;
+    --foreground-muted: #94a3b8;
+    --border: #2a3350;
+    --ring: #8b3dff;
+
+    /* ── Primary: Electric Violet ── */
+    --primary-50: #f5f0ff;
+    --primary-100: #ede5ff;
+    --primary-200: #dcceff;
+    --primary-300: #c4a8ff;
+    --primary-400: #a875ff;
+    --primary-500: #8b3dff;
+    --primary-600: #7c1fff;
+    --primary-700: #6d0eef;
+    --primary-800: #5b0cc8;
+    --primary-900: #4b0ba3;
+    --primary-950: #2d0070;
+
+    /* ── Secondary: Cyan ── */
+    --secondary-50: #ecfeff;
+    --secondary-100: #cffafe;
+    --secondary-200: #a5f3fc;
+    --secondary-300: #67e8f9;
+    --secondary-400: #22d3ee;
+    --secondary-500: #06b6d4;
+    --secondary-600: #0891b2;
+    --secondary-700: #0e7490;
+    --secondary-800: #155e75;
+    --secondary-900: #164e63;
+    --secondary-950: #083344;
+  }
+
+  .light {
+    --background: #f7f8fc;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --foreground: #0f172a;
+    --foreground-muted: #64748b;
+    --border: #e6e9f2;
+    --ring: #7c1fff;
+  }
+
+  /* ── Base element styles ── */
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(139, 61, 255, 0.3);
+    color: #f8fafc;
+  }
+
+  /* ── Typography defaults ── */
+
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl leading-tight;
+  }
+
+  h2 {
+    @apply text-3xl leading-snug;
+  }
+
+  h3 {
+    @apply text-2xl leading-snug;
+  }
+
+  h4 {
+    @apply text-xl leading-normal;
+  }
+
+  /* ── Link defaults ── */
+
+  a {
+    @apply text-primary-400 hover:text-primary-300 transition-colors duration-200;
+  }
+
+  /* ── Form element defaults ── */
+
+  input,
+  select,
+  textarea {
+    @apply bg-surface border border-border rounded-xl px-3 py-2 text-foreground
+           placeholder:text-foreground-muted
+           focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent
+           transition-shadow duration-200;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Utility classes
+   ────────────────────────────────────────────── */
+
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Reduced motion
+   ────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

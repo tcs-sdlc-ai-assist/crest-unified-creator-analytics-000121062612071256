@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+
+# Environment
+.env
+
+# Build output
+dist/
+build/
+
+# Test / coverage
+.pytest_cache/
+coverage/
+htmlcov/
+.coverage
+
+# Database
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
